@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultrix Labs — AI-Native Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1219;
+    --bg3: #111820;
+    --surface: #161e28;
+    --border: rgba(255,255,255,0.07);
+    --border-bright: rgba(255,255,255,0.14);
+    --text: #e8edf2;
+    --muted: #6b7c8d;
+    --accent: #00d4a8;
+    --accent2: #4a9eff;
+    --accent3: #ff6b6b;
+    --gold: #f5a623;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    border: 1px solid rgba(0,212,168,0.3);
+    padding: 0.25rem 0.65rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,168,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,168,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,212,168,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; max-width: 900px; }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-title .line2 { color: var(--accent); }
+  .hero-title .line3 { color: var(--muted); }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .hero-desc strong { color: var(--text); font-weight: 400; }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.875rem 2rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-ghost {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--text); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 3rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 560px;
+    font-weight: 300;
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+  }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+  }
+
+  .stat-strip-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── PIPELINE ── */
+  .pipeline-section { background: var(--bg); }
+
+  .pipeline { position: relative; }
+
+  .pipeline-spine {
+    position: absolute;
+    left: 180px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--accent) 10%, var(--accent) 90%, transparent);
+    opacity: 0.3;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .stage-left {
+    padding: 2.5rem 2.5rem 2.5rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    position: relative;
+  }
+
+  .stage-node {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    right: -7px;
+    top: 2.85rem;
+    box-shadow: 0 0 16px rgba(0,212,168,0.5);
+  }
+
+  .stage-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  .stage-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    text-align: right;
+  }
+
+  .stage-right {
+    padding: 2.5rem 0 2.5rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stage:last-child .stage-right { border-bottom: none; }
+
+  .stage-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .stage-desc {
+    font-size: 0.925rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    max-width: 580px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .tool-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .chip-claude { background: rgba(0,212,168,0.1); color: var(--accent); border: 1px solid rgba(0,212,168,0.2); }
+  .chip-code { background: rgba(74,158,255,0.1); color: var(--accent2); border: 1px solid rgba(74,158,255,0.2); }
+  .chip-cowork { background: rgba(245,166,35,0.1); color: var(--gold); border: 1px solid rgba(245,166,35,0.2); }
+  .chip-search { background: rgba(255,107,107,0.1); color: var(--accent3); border: 1px solid rgba(255,107,107,0.2); }
+
+  .stage-outputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .output-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .output-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  /* ── STACK SECTION ── */
+  .stack-section { background: var(--bg2); }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .stack-card {
+    background: var(--surface);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stack-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .stack-card.layer-1::before { background: var(--accent); }
+  .stack-card.layer-2::before { background: var(--accent2); }
+  .stack-card.layer-3::before { background: var(--gold); }
+  .stack-card.layer-4::before { background: var(--accent3); }
+  .stack-card.layer-5::before { background: #9b59b6; }
+  .stack-card.layer-6::before { background: var(--muted); }
+
+  .stack-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .stack-card-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .stack-card-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .stack-card-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── QUOTE STRIP ── */
+  .quote-section {
+    padding: 5rem 3rem;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .quote-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--accent);
+    opacity: 0.2;
+    line-height: 0.5;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .quote-attr {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── PRINCIPLE SECTION ── */
+  .principles-section { background: var(--bg); }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .principle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .principle-num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .principle-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .principle-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 7rem 3rem;
+    background: var(--bg2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-glow {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(0,212,168,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-content { position: relative; }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.05;
+  }
+
+  .cta-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── TERMINAL BLOCK ── */
+  .terminal {
+    background: #0a0f15;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #7fba97;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    max-width: 520px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .terminal::before {
+    content: '● ● ●';
+    display: block;
+    color: var(--muted);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+    opacity: 0.5;
+  }
+
+  .terminal .prompt { color: var(--accent); }
+  .terminal .dim { color: var(--muted); }
+  .terminal .highlight { color: #e8d9b0; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-title { font-size: 2.8rem; }
+    .stat-strip-inner { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .pipeline-spine { left: 24px; }
+    .stage { grid-template-columns: 1fr; }
+    .stage-left { display: none; }
+    .stage-right { padding: 2rem 0; }
+    .stage-right { border-left: 2px solid rgba(0,212,168,0.3); padding-left: 1.5rem; }
+    .stack-grid { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ULTRIX<span>.</span>LABS</a>
+  <span class="nav-badge">AI-Native Engineering</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ultrix Labs LLC — Engineering Culture</div>
+    <h1 class="hero-title">
+      We don't just<br>
+      <span class="line2">use AI tools.</span><br>
+      <span class="line3">We think in them.</span>
+    </h1>
+    <p class="hero-desc">
+      At Ultrix Labs, every engineer operates with a <strong>full AI stack</strong> — Claude Code, Claude Cowork, and the entire Claude ecosystem woven into every phase of the software lifecycle. From idea to production, AI doesn't assist. It <strong>co-builds</strong>.
+    </p>
+    <div class="hero-ctas">
+      <a href="#pipeline" class="btn-primary">See the Pipeline</a>
+      <a href="#stack" class="btn-ghost">Explore the Stack →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-strip-inner">
+    <div class="stat-item">
+      <div class="stat-number">3×</div>
+      <div class="stat-label">Faster Feature Cycles</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">AI-Augmented Engineers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Context Switches Lost</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Leverage Per Engineer</div>
+    </div>
+  </div>
+</div>
+
+<!-- PIPELINE -->
+<section class="pipeline-section" id="pipeline">
+  <div class="container">
+    <div class="section-label">Development Pipeline</div>
+    <h2 class="section-title">Every phase.<br>AI-native by default.</h2>
+    <p class="section-subtitle">This is how our engineers move — from the first conversation about a feature to the final deploy. Claude is in the room for all of it.</p>
+
+    <div class="pipeline">
+      <div class="pipeline-spine"></div>
+
+      <!-- STAGE 1 -->
+      <div class="stage">
+        <div class="stage-left">
+          <span class="stage-num">01</span>
+          <span class="stage-tag">Discover</span>
+          <div class="stage-node"></div>
+        </div>
+        <div class="stage-right">
+          <h3 class="stage-title">Problem Framing & Discovery</h3>
+          <p class="stage-desc">Before a single line is written, engineers collaborate with Claude to challenge assumptions, research domain landscape, map edge cases, and crystallize what we're actually building — and why. Deep research and web-connected AI make our engineers some of the most informed in the room.</p>
+          <div class="tool-chips">
+            <span class="chip chip-claude">Claude Chat</span>
+            <span class="chip chip-cowork">Cowork</span>
+            <span class="chip chip-search">Web Search</span>
+          </div>
+          <div class="terminal">
+            <span class="prompt">&gt;</span> <span class="highlight">"Analyze the existing patterns in fintech auth and map failure modes for our edge case — MFA with partial session state."</span><br>
+            <span class="dim">— Engineer prompt, pre-sprint kickoff</span>
+          </div>
+          <div class="stage-outputs">
+            <div class="output-item"><div class="output-dot"></div>Problem definition doc</div>
+            <div class="output-item"><div class="output-dot"></div>Research synthesis</div>
+            <div class="output-item"><div class="output-dot"></div>Edge case map</div>
+            <div class="output-item"><div class="output-dot"></div>Stakeholder brief</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 2 -->
+      <div class="stage">
+        <div class="stage-left">
+          <span class="stage-num">02</span>
+          <span class="stage-tag">Architect</span>
+          <div class="stage-node"></div>
+        </div>
+        <div class="stage-right">
+          <h3 class="stage-title">Architecture & System Design</h3>
+          <p class="stage-desc">System design sessions now run with Claude as an active participant. Engineers iterate on data models, API contracts, and service boundaries — reasoning through tradeoffs in real time. Diagrams, ADRs, and technical specs are drafted, reviewed, and challenged by AI before a single line exists.</p>
+          <div class="tool-chips">
+            <span class="chip chip-claude">Claude Chat</span>
+            <span class="chip chip-cowork">Cowork</span>
+            <span class="chip chip-code">Claude Code</span>
+          </div>
+          <div class="terminal">
+            <span class="prompt">&gt;</span> <span class="highlight">"Review this schema for a multi-tenant SaaS — identify any N+1 risks and suggest indexing strategy for the access pattern."</span><br>
+            <span class="dim">— Pre-implementation architecture review</span>
+          </div>
+          <div class="stage-outputs">
+            <div class="output-item"><div class="output-dot"></div>Architecture Decision Records</div>
+            <div class="output-item"><div class="output-dot"></div>API contracts</div>
+            <div class="output-item"><div class="output-dot"></div>Data models</div>
+            <div class="output-item"><div class="output-dot"></div>Risk surface map</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 3 -->
+      <div class="stage">
+        <div class="stage-left">
+          <span class="stage-num">03</span>
+          <span class="stage-tag">Design</span>
+          <div class="stage-node"></div>
+        </div>
+        <div class="stage-right">
+          <h3 class="stage-title">UX & Interface Design</h3>
+          <p class="stage-desc">Our engineers aren't just backend thinkers. With Claude's ability to generate React components, wireframes, design critiques, and accessibility audits in seconds, our teams ship polished interfaces without waiting for handoffs. Design and implementation collapse into a single, faster loop.</p>
+          <div class="tool-chips">
+            <span class="chip chip-claude">Claude Chat</span>
+            <span class="chip chip-code">Claude Code</span>
+            <span class="chip chip-cowork">Cowork</span>
+          </div>
+          <div class="terminal">
+            <span class="prompt">&gt;</span> <span class="highlight">"Build a dashboard component with this data shape. Make it accessible, mobile-first, and use our design tokens."</span><br>
+            <span class="dim">— Full component in under 90 seconds</span>
+          </div>
+          <div class="stage-outputs">
+            <div class="output-item"><div class="output-dot"></div>React components</div>
+            <div class="output-item"><div class="output-dot"></div>WCAG audit reports</div>
+            <div class="output-item"><div class="output-dot"></div>Responsive prototypes</div>
+            <div class="output-item"><div class="output-dot"></div>Design token alignment</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 4 -->
+      <div class="stage">
+        <div class="stage-left">
+          <span class="stage-num">04</span>
+          <span class="stage-tag">Build</span>
+          <div class="stage-node"></div>
+        </div>
+        <div class="stage-right">
+          <h3 class="stage-title">Development & Implementation</h3>
+          <p class="stage-desc">Claude Code is the core of our development loop. It understands our entire codebase, writes production-quality implementations, manages refactors, and keeps engineers in flow state. We don't tab out to Stack Overflow. We reason through problems in the terminal, right where the code lives.</p>
+          <div class="tool-chips">
+            <span class="chip chip-code">Claude Code</span>
+            <span class="chip chip-claude">Claude Chat</span>
+          </div>
+          <div class="terminal">
+            <span class="prompt">&gt;</span> <span class="highlight">"Refactor this service to use the repository pattern, add proper error boundaries, and generate the unit test stubs."</span><br>
+            <span class="dim">— Multi-file agentic task, zero context loss</span>
+          </div>
+          <div class="stage-outputs">
+            <div class="output-item"><div class="output-dot"></div>Clean implementations</div>
+            <div class="output-item"><div class="output-dot"></div>Automated refactors</div>
+            <div class="output-item"><div class="output-dot"></div>Inline documentation</div>
+            <div class="output-item"><div class="output-dot"></div>Consistent patterns</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 5 -->
+      <div class="stage">
+        <div class="stage-left">
+          <span class="stage-num">05</span>
+          <span class="stage-tag">Test</span>
+          <div class="stage-node"></div>
+        </div>
+        <div class="stage-right">
+          <h3 class="stage-title">Testing & Quality Assurance</h3>
+          <p class="stage-desc">Test coverage is no longer an afterthought bolted on at the end. Claude Code generates test suites alongside implementation, reasons through edge cases, and flags integration risks. We ship with higher confidence because the AI that wrote the code also stress-tested it.</p>
+          <div class="tool-chips">
+            <span class="chip chip-code">Claude Code</span>
+            <span class="chip chip-claude">Claude Chat</span>
+          </div>
+          <div class="terminal">
+            <span class="prompt">&gt;</span> <span class="highlight">"Generate integration tests for this payment flow. Cover the race condition between webhook receipt and UI state update."</span><br>
+            <span class="dim">— Edge cases caught before PR review</span>
+          </div>
+          <div class="stage-outputs">
+            <div class="output-item"><div class="output-dot"></div>Unit + integration tests</div>
+            <div class="output-item"><div class="output-dot"></div>Edge case coverage</div>
+            <div class="output-item"><div class="output-dot"></div>Regression suites</div>
+            <div class="output-item"><div class="output-dot"></div>Performance benchmarks</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 6 -->
+      <div class="stage">
+        <div class="stage-left">
+          <span class="stage-num">06</span>
+          <span class="stage-tag">Review</span>
+          <div class="stage-node"></div>
+        </div>
+        <div class="stage-right">
+          <h3 class="stage-title">Code Review & Documentation</h3>
+          <p class="stage-desc">Every PR at Ultrix goes through an AI review layer before human eyes. Claude identifies logic errors, security anti-patterns, and documentation gaps. Human reviewers focus on architecture and judgment calls — not variable naming and missing null checks. Reviews are faster. Quality is higher.</p>
+          <div class="tool-chips">
+            <span class="chip chip-code">Claude Code</span>
+            <span class="chip chip-cowork">Cowork</span>
+          </div>
+          <div class="terminal">
+            <span class="prompt">&gt;</span> <span class="highlight">"Review this diff for security issues, race conditions, and any missing input validation. Then write the PR description."</span><br>
+            <span class="dim">— 200-line diff reviewed in under 30 seconds</span>
+          </div>
+          <div class="stage-outputs">
+            <div class="output-item"><div class="output-dot"></div>Security audit</div>
+            <div class="output-item"><div class="output-dot"></div>PR descriptions</div>
+            <div class="output-item"><div class="output-dot"></div>Inline doc generation</div>
+            <div class="output-item"><div class="output-dot"></div>Change summaries</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 7 -->
+      <div class="stage">
+        <div class="stage-left">
+          <span class="stage-num">07</span>
+          <span class="stage-tag">Operate</span>
+          <div class="stage-node"></div>
+        </div>
+        <div class="stage-right">
+          <h3 class="stage-title">Deploy, Monitor & Iterate</h3>
+          <p class="stage-desc">Post-deploy isn't a rest phase — it's a data phase. Engineers query logs, interpret metrics, and debug production issues with Claude as a co-investigator. When incidents happen, we triage faster. When optimizations are needed, we ship them sooner. The loop never stops accelerating.</p>
+          <div class="tool-chips">
+            <span class="chip chip-claude">Claude Chat</span>
+            <span class="chip chip-code">Claude Code</span>
+            <span class="chip chip-search">Web Search</span>
+          </div>
+          <div class="terminal">
+            <span class="prompt">&gt;</span> <span class="highlight">"Here's our error spike at 2AM. Correlate it against the deploy timeline and recent config changes. What's most likely?"</span><br>
+            <span class="dim">— Production incident, MTTR cut in half</span>
+          </div>
+          <div class="stage-outputs">
+            <div class="output-item"><div class="output-dot"></div>Incident triage</div>
+            <div class="output-item"><div class="output-dot"></div>Root cause analysis</div>
+            <div class="output-item"><div class="output-dot"></div>Runbook generation</div>
+            <div class="output-item"><div class="output-dot"></div>Perf optimization</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="quote-inner">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">The new senior engineer doesn't just know the stack — they know how to direct intelligence across the entire system. Coding is now the least of it.</p>
+    <span class="quote-attr">Engineering Philosophy — Ultrix Labs LLC</span>
+  </div>
+</div>
+
+<!-- AI STACK SECTION -->
+<section class="stack-section" id="stack">
+  <div class="container">
+    <div class="section-label">The AI Stack</div>
+    <h2 class="section-title">Your new toolkit.<br>Required, not optional.</h2>
+    <p class="section-subtitle">The AI-native engineer carries a full layer of intelligence on top of their existing craft. These aren't productivity shortcuts — they're new job requirements.</p>
+
+    <div class="stack-grid">
+      <div class="stack-card layer-1">
+        <span class="stack-card-icon">⬡</span>
+        <div class="stack-card-subtitle">Core Tool</div>
+        <h3 class="stack-card-title">Claude Code</h3>
+        <p class="stack-card-desc">The agentic coding CLI that understands your entire repo. Writes, refactors, tests, and reviews code across multiple files with full context — directly in your terminal.</p>
+      </div>
+      <div class="stack-card layer-2">
+        <span class="stack-card-icon">⬡</span>
+        <div class="stack-card-subtitle">Core Tool</div>
+        <h3 class="stack-card-title">Claude Cowork</h3>
+        <p class="stack-card-desc">Desktop-native AI that automates file management, cross-app workflows, and non-code tasks — freeing engineers to focus on decisions, not toil.</p>
+      </div>
+      <div class="stack-card layer-3">
+        <span class="stack-card-icon">⬡</span>
+        <div class="stack-card-subtitle">Reasoning Layer</div>
+        <h3 class="stack-card-title">Claude Chat + Projects</h3>
+        <p class="stack-card-desc">Long-context reasoning sessions for architecture, research synthesis, and technical writing. Persistent projects keep domain context alive across the sprint.</p>
+      </div>
+      <div class="stack-card layer-4">
+        <span class="stack-card-icon">⬡</span>
+        <div class="stack-card-subtitle">Intelligence Layer</div>
+        <h3 class="stack-card-title">Web Search & Research</h3>
+        <p class="stack-card-desc">Real-time domain research baked into the workflow. Engineers arrive at decisions informed by current docs, CVEs, RFCs, and ecosystem shifts — not stale memory.</p>
+      </div>
+      <div class="stack-card layer-5">
+        <span class="stack-card-icon">⬡</span>
+        <div class="stack-card-subtitle">Integration Layer</div>
+        <h3 class="stack-card-title">MCP & Tool Connectors</h3>
+        <p class="stack-card-desc">Claude connects to Jira, GitHub, Google Drive, Slack, and more — enabling multi-system workflows that previously required manual coordination across five tabs.</p>
+      </div>
+      <div class="stack-card layer-6">
+        <span class="stack-card-icon">⬡</span>
+        <div class="stack-card-subtitle">Meta Layer</div>
+        <h3 class="stack-card-title">Prompt Craft as Engineering</h3>
+        <p class="stack-card-desc">At Ultrix, prompt engineering is a first-class engineering skill. How you ask matters. We train every engineer to think in structured, high-leverage AI interactions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="principles-section">
+  <div class="container">
+    <div class="section-label">Our Principles</div>
+    <h2 class="section-title">What it means to be<br>AI-native here.</h2>
+    <p class="section-subtitle">These aren't guidelines. They're how we hire, how we build, and how we think about the future of software engineering at Ultrix Labs.</p>
+
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-num">Principle 01</div>
+        <h3 class="principle-title">AI is a colleague, not a calculator</h3>
+        <p class="principle-desc">We don't use Claude to autocomplete snippets. We use it to think with — to challenge our assumptions, stress-test our reasoning, and surface the blind spots in our designs before they become bugs in production.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">Principle 02</div>
+        <h3 class="principle-title">Judgment over automation</h3>
+        <p class="principle-desc">AI handles the execution; engineers own the judgment. We preserve human decision-making where it matters — architecture, tradeoffs, ethics, and user impact — while automating everything that doesn't require it.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">Principle 03</div>
+        <h3 class="principle-title">Context is the new code</h3>
+        <p class="principle-desc">The highest leverage activity is giving AI the right context. Engineers who communicate clearly to Claude get dramatically better outputs. Precision in thought translates directly to precision in output.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">Principle 04</div>
+        <h3 class="principle-title">The full stack includes the AI stack</h3>
+        <p class="principle-desc">Every engineer at Ultrix is expected to master not just their language and framework, but their AI toolchain. Claude Code, Cowork, MCP integrations — these are now as core as knowing Git or Docker.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="cta-content">
+    <h2 class="cta-title">Build with us.<br><em>Build smarter.</em></h2>
+    <p class="cta-sub">Ultrix Labs is always looking for engineers who want to work at the edge of what's possible — with the best tools available and a team that's figured out how to use them.</p>
+    <a href="mailto:careers@ultrixlabs.com" class="btn-primary">Join the Team</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">ULTRIX<span>.</span>LABS</span>
+  <span class="footer-copy">© 2026 Ultrix Labs LLC — All rights reserved</span>
+</footer>
+
+</body>
+</html>
